@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarCardsDemo();
   iniciarPassos();
   iniciarEvidencias();
+  iniciarTesteHome();
 });
 
 /* ---------- Menu do celular ---------- */
@@ -572,4 +573,32 @@ function iniciarEvidencias() {
     });
   });
   atualizar();
+}
+
+
+/* ---------- Página inicial: mini-teste do card "Central de segurança" ---------- */
+// clicar em "É golpe" mostra o aviso verde de acerto; "É legítima" mostra o aviso vermelho de erro
+function iniciarTesteHome() {
+  const card = document.querySelector(".mock-float");
+  if (!card) return;
+  const botoes = card.querySelectorAll(".mf-btn");
+  const aviso = card.querySelector(".mock-toast");
+  const icone = aviso.querySelector(".ok");
+  const texto = aviso.querySelector(".mt-txt");
+  const svgOk = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const svgErro = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  botoes.forEach((b) => {
+    b.addEventListener("click", () => {
+      const acertou = b.dataset.r === "golpe";
+      botoes.forEach((o) => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+      aviso.classList.toggle("errou", !acertou);
+      icone.innerHTML = acertou ? svgOk : svgErro;
+      texto.textContent = acertou ? "Ótimo! Você identificou o golpe." : "Ops! Essa mensagem é golpe.";
+      aviso.hidden = false;
+      // reinicia a animação de entrada a cada clique
+      aviso.classList.remove("troca");
+      void aviso.offsetWidth;
+      aviso.classList.add("troca");
+    });
+  });
 }
