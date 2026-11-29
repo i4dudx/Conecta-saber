@@ -1337,14 +1337,15 @@ body.inner .gd-after-band h3{font-size:1.6rem;line-height:1.25;margin:0 0 .6rem;
 /* aspect-ratio mantém a proporção da composição; as peças são posicionadas em % */
 .mock{aspect-ratio:1.15/1;width:100%;max-width:640px;margin-inline:auto}
 /* celular: as máscaras apagam aos poucos a parte de baixo e a direita, onde a mão é cortada */
-.mk-phone{position:absolute;left:24%;top:0;width:50%;height:auto;
+.mk-phone{position:absolute;z-index:1;left:24%;top:0;width:50%;height:auto;
   -webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent 100%),linear-gradient(to right,#000 85%,transparent 100%);
   mask-image:linear-gradient(to bottom,#000 75%,transparent 100%),linear-gradient(to right,#000 85%,transparent 100%);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 /* cards: imagens com fundo transparente, na frente do celular (z-index:2) */
 .mk-card{position:absolute;z-index:2;width:35%;height:auto;transition:scale .3s,filter .3s}
 .mk-card:hover{scale:1.04;filter:brightness(1.15)}
-.mk-c1{left:0;top:20%}
-.mk-c2{left:1%;top:44%}
-.mk-c3{right:0;top:25%}
+/* "Link suspeito" fica um pouco atrás do celular (z-index menor que o dele) */
+.mk-c1{z-index:0;left:-6%;top:23%}
+.mk-c2{left:1%;top:47%}
+.mk-c3{right:3%;top:19%}
 .mk-c4{right:1%;top:50%}
