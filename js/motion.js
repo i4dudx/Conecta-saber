@@ -28,7 +28,7 @@
     '.gl-grid > *', '.canais > *', '.pt-grid > *', '.terms > *', '.gd-steps > *', '.gd-tips > *',
     '.gd-stats > *', '.sc-cards > *', '.faq-list > *', '.hf-benefits > *', '.ev-grid > *', '.pills > *', '.ct-side > *'
   ];
-  var SKIP = '.site-header, .pa, .blog-track, .mock *, .gl-sum';
+  var SKIP = '.site-header, .pa, .blog-track, .gl-sum';
   var small = matchMedia('(max-width:760px)').matches;
   var dist = small ? 18 : 28;
 
