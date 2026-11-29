@@ -15,7 +15,7 @@
 
   // lista de elementos que aparecem sozinhos ao rolar a página
   var SINGLES = [
-    '.ph-text > *', '.ph-visual', '.hf-eyebrow', '.hf-title', '.hf-desc', '.hf-actions', '.hf-note', '.mock',
+    '.ph-text > *', '.ph-visual', '.hf-eyebrow', '.hf-title', '.hf-desc', '.hf-actions', '.hf-note',
     '.sh', '.gd-hero .container > *', '.gd-sec .container > *:not(.sh)', '.gd-cta-wrap .container > *',
     '.sc-eyebrow', '.sc-title', '.sc-intro', '.sc-actions', '.sc-note',
     '.sim-text', '.sim-points', '.faq-intro', '.faq-help',
@@ -135,6 +135,19 @@
     }, { threshold: window.innerWidth > 1100 ? 0.4 : 0.15 });
     io.observe(c);
   }
-  function iniciarEntradas() { ledCards(); }
+  // arte da simulação: celular entra, cards surgem e depois flutuam
+  function arteGolpe() {
+    var m = document.getElementById('golpe-art');
+    if (!m) return;
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      m.classList.add('mk-in');
+      // 2,6 s = tempo até o último card terminar de aparecer
+      setTimeout(function () { m.classList.add('mk-float'); }, 2600);
+    }, { threshold: 0.3 });
+    io.observe(m);
+  }
+  function iniciarEntradas() { ledCards(); arteGolpe(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciarEntradas); else iniciarEntradas();
 })();
