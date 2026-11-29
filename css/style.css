@@ -890,18 +890,20 @@ body.inner .qz .qz-title{color:#1e4bff}
 .qz-item{padding:1.1rem 1.3rem}
 
 /* Quiz — cards claros (situações, mensagem, respostas, barra) */
-.qz{--qz-card:#e1ecff;--qz-ink:#0a1230}
-.qz-track{background:#e1ecff}
+.qz{--qz-card:#ffffff;--qz-ink:#0a1230}
+.qz-track{background:#ffffff}
 .qz-sit{border:0}
 .qz-from{color:#1e4bff}
 .qz-opt{border:2px solid transparent}
-.qz-opt:hover:not(:disabled){border-color:#1e4bff;background:#e1ecff}
+/* hover: cinza bem claro, sem borda azul */
+.qz-opt:hover:not(:disabled){background:#eef0f4}
 .qz-opt.ok{background:#c9f5d8;border-color:#22c55e}
 .qz-opt.no{background:#ffd5d5;border-color:#ef4444}
-.qz-item{border:2px solid transparent;background:#e1ecff}
-.qz-item[aria-current="step"]{border-color:#1e4bff;background:#e1ecff;box-shadow:0 0 0 2px #fff}
-.qz-dot{background:#fff;border:1px solid #c4d4f5}
-.qz-item[aria-current="step"] .qz-dot{border-color:#c4d4f5}
+.qz-item{border:2px solid transparent;background:#ffffff}
+/* situação atual: cinza claro, sem borda azul */
+.qz-item[aria-current="step"]{background:#e4e7ee}
+.qz-dot{background:#fff;border:1px solid #c9ced8}
+.qz-item[aria-current="step"] .qz-dot{border-color:#b4bac6}
 
 /* Quiz — ocupa mais largura da tela */
 @media (min-width:1101px){
