@@ -841,7 +841,7 @@ main:has(#lista-termos)>section:last-of-type{background:#03040A}
 .faq .faq-grid{gap:clamp(1.5rem,4vw,3.5rem);align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 .faq-title{font-size:clamp(2rem,4vw,3.2rem);color:#fafafa}
 .faq-title span{display:inline}
-.faq-title .hl{color:#6b7280}
+.faq-title .hl{color:#6f93ff}
 .faq-sub{margin-bottom:2rem}
 .faq-help{background:#12141b;border-radius:22px;padding:1.4rem 1.5rem}
 .faq-help h3{margin:0 0 .4rem;font-size:1.1rem;color:#fafafa}
