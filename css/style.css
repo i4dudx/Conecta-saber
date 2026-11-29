@@ -1344,8 +1344,7 @@ body.inner .gd-after-band h3{font-size:1.6rem;line-height:1.25;margin:0 0 .6rem;
 /* cards: imagens com fundo transparente, na frente do celular (z-index:2) */
 .mk-card{position:absolute;z-index:2;width:35%;height:auto;transition:scale .3s,filter .3s}
 .mk-card:hover{scale:1.04;filter:brightness(1.15)}
-/* "Link suspeito" fica um pouco atrás do celular (z-index menor que o dele) */
-.mk-c1{z-index:0;left:-6%;top:23%}
+.mk-c1{left:-6%;top:23%}
 .mk-c2{left:1%;top:47%}
 .mk-c3{right:3%;top:19%}
 .mk-c4{right:1%;top:50%}
