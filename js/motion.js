@@ -18,7 +18,7 @@
     '.ph-text > *', '.ph-visual', '.hf-eyebrow', '.hf-title', '.hf-desc', '.hf-actions', '.hf-note', '.mock',
     '.sh', '.gd-hero .container > *', '.gd-sec .container > *:not(.sh)', '.gd-cta-wrap .container > *',
     '.sc-eyebrow', '.sc-title', '.sc-intro', '.sc-actions', '.sc-note',
-    '.sim-text', '.sim-points', '.faq-intro', '.faq-help',
+    '.sim-text', '.faq-intro', '.faq-help',
     '.blog-head', '.blog-tabs', '.blog-body', '.blog-note',
     '.pt-nav', '.pt-panels', '.np-table', '.np-foot', '.fonte', '.qz', '.letters', '.ph-search',
     '.ev-eyebrow', '.ev-sub', '.type-buttons', '.panels', '.ft-top', '.ft-cols', '.ct-form'
