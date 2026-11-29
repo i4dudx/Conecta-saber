@@ -1321,6 +1321,9 @@ body.inner .gd-after-band h3{font-size:1.6rem;line-height:1.25;margin:0 0 .6rem;
 /* duas colunas iguais; abaixo de 900px vira uma coluna só */
 .sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px;align-items:center}
 @media (max-width:900px){.sim-grid{grid-template-columns:1fr;row-gap:3rem}}
+/* computador: os cards encostam à esquerda, longe do texto */
+@media (min-width:901px){.sim-grid .mock{translate:-4% 0}}
+@media (min-width:1400px){.sim-grid .mock{translate:-9% 0}}
 
 /* área dos cards: o card do SMS fica na frente e a lista sobe um pouco por trás dele */
 .mock{position:relative;width:100%;max-width:580px;margin-inline:auto;min-width:0;display:flex;flex-direction:column}
