@@ -1321,7 +1321,7 @@ body.inner .gd-after-band h3{font-size:1.6rem;line-height:1.25;margin:0 0 .6rem;
 .menu a.link,body.home .menu a.link,body.inner .menu a.link{font-size:15px}
 .nav .btn-help,body.home .btn-help,body.inner .btn-help{font-size:15px}
 @media (min-width:1101px){body.home .menu{gap:1.6rem}body.home .menu a.link{padding:.5rem 0}}
-@media (min-width:901px){.sim-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}}
+@media (min-width:901px){.sim-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
 .mock,.sim-text{min-width:0}
 @media (min-width:1101px){body.home .sim-cta .container,body.home .blog .container,body.home .faq .container{width:calc(min(var(--container),100vw - 2*var(--gutter)) / var(--z,1))}}
 
@@ -1335,7 +1335,7 @@ body.inner .gd-after-band h3{font-size:1.6rem;line-height:1.25;margin:0 0 .6rem;
 
 /* ---------- Simulação (home): celular com o golpe e os cards de alerta ---------- */
 /* aspect-ratio mantém a proporção da composição; as peças são posicionadas em % */
-.mock{aspect-ratio:1.15/1;width:100%;max-width:640px;margin-inline:auto}
+.mock{aspect-ratio:1.15/1;width:100%;max-width:720px;margin-inline:auto}
 /* celular: as máscaras apagam aos poucos a parte de baixo e a direita, onde a mão é cortada */
 .mk-phone{position:absolute;z-index:1;left:24%;top:0;width:50%;height:auto;
   -webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent 100%),linear-gradient(to right,#000 85%,transparent 100%);
