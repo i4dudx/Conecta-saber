@@ -1335,14 +1335,7 @@ body.inner .gd-after-band h3{font-size:1.6rem;line-height:1.25;margin:0 0 .6rem;
 
 /* ---------- Simulação (home): celular com o golpe e os cards de alerta ---------- */
 /* aspect-ratio mantém a proporção da composição; as peças são posicionadas em % */
-.mock{aspect-ratio:1.15/1;width:100%;max-width:720px;margin-inline:auto;isolation:isolate}
-/* ::before = brilho azul suave atrás do celular, para o fundo não ficar todo preto */
-.mock::before{content:"";position:absolute;z-index:-1;inset:-12% 0 -2% -8%;pointer-events:none;
-  background:radial-gradient(ellipse 50% 48% at 55% 45%,rgba(30,75,255,.55),rgba(30,75,255,.22) 55%,transparent 100%)}
-/* computador: mais espaço entre o texto e a imagem, que vai um pouco para a direita */
-@media (min-width:901px){.sim-grid{column-gap:5rem}.mock{margin-left:auto;margin-right:-3%}}
-/* celular: o brilho fica dentro da largura da tela */
-@media (max-width:900px){.mock::before{inset:-6% 0 0}}
+.mock{aspect-ratio:1.15/1;width:100%;max-width:720px;margin-inline:auto}
 /* celular: as máscaras apagam aos poucos a parte de baixo e a direita, onde a mão é cortada */
 .mk-phone{position:absolute;z-index:1;left:24%;top:0;width:50%;height:auto;
   -webkit-mask-image:linear-gradient(to bottom,#000 75%,transparent 100%),linear-gradient(to right,#000 85%,transparent 100%);
