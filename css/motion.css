@@ -204,11 +204,6 @@ html.mo .mock:not(.mk-in) .mk-c3,html.mo .mock:not(.mk-in) .mk-c4{translate:-45%
 html.mo .mock .mk-phone{transition:opacity .9s ease-out,translate 1s cubic-bezier(.2,.7,.2,1)}
 html.mo .mock .mk-card{transition:opacity .6s ease-out var(--d),scale .7s cubic-bezier(.34,1.4,.64,1) var(--d),translate .7s cubic-bezier(.2,.8,.2,1) var(--d),filter .3s}
 .mk-c1{--d:.7s}.mk-c3{--d:1s}.mk-c2{--d:1.3s}.mk-c4{--d:1.6s}
-/* depois de aparecer, os cards flutuam devagar (cada um num ritmo) */
-html.mo .mock.mk-float .mk-card{animation:flt 6s ease-in-out infinite}
-html.mo .mock.mk-float .mk-c2{animation-duration:7s;animation-delay:-2s}
-html.mo .mock.mk-float .mk-c3{animation-duration:6.5s;animation-delay:-4s}
-html.mo .mock.mk-float .mk-c4{animation-duration:7.5s;animation-delay:-1s}
-html.mo .mock.mk-float .mk-card{transition:scale .3s,filter .3s}
-@media (prefers-reduced-motion:reduce){.mk-card{animation:none!important}}
+/* depois de aparecer, os cards ficam parados; o hover volta a responder sem atraso */
+html.mo .mock.mk-done .mk-card{transition:scale .3s,filter .3s}
 

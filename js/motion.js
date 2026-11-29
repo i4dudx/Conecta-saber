@@ -135,7 +135,7 @@
     }, { threshold: window.innerWidth > 1100 ? 0.4 : 0.15 });
     io.observe(c);
   }
-  // arte da simulação: celular entra, cards surgem e depois flutuam
+  // arte da simulação: celular entra e os cards surgem um por um
   function arteGolpe() {
     var m = document.getElementById('golpe-art');
     if (!m) return;
@@ -144,7 +144,7 @@
       io.disconnect();
       m.classList.add('mk-in');
       // 2,6 s = tempo até o último card terminar de aparecer
-      setTimeout(function () { m.classList.add('mk-float'); }, 2600);
+      setTimeout(function () { m.classList.add('mk-done'); }, 2600);
     }, { threshold: 0.3 });
     io.observe(m);
   }
