@@ -88,26 +88,29 @@
   <div class="container sim-grid">
     <!-- aria-hidden="true": os cards são só ilustração, leitores de tela pulam -->
     <div class="mock" aria-hidden="true">
-      <div class="mock-main">
-        <h3>Últimas mensagens</h3>
-        <ul>
-          <li><span class="av av-sms">SMS</span><span class="who"><b>Central de segurança</b><small>há 2 min</small></span><span class="tag bad">▼ Suspeita</span></li>
-          <li><span class="av av-wa">WA</span><span class="who"><b>“Mãe” (número novo)</b><small>há 1 hora</small></span><span class="tag bad">▼ Suspeita</span></li>
-          <li><span class="av av-em">@</span><span class="who"><b>Loja onde você comprou</b><small>há 1 dia</small></span><span class="tag good">▲ Legítima</span></li>
-        </ul>
-      </div>
+      <!-- card do SMS (frente) -->
       <div class="mock-float">
         <div class="mf-head"><span class="av av-sms">SMS</span><div><b>Central de segurança</b><small>Número desconhecido</small></div></div>
         <p>“Seu acesso será bloqueado hoje. Confirme seus dados em: segur-anca.xyz”</p>
         <div class="mf-actions"><span class="mf-btn">É legítima</span><span class="mf-btn main">É golpe</span></div>
+        <!-- aviso de acerto, encaixado embaixo do card -->
+        <div class="mock-toast"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Ótimo! Você identificou o golpe.</div>
       </div>
-      <div class="mock-toast"><span class="ok">✓</span> Ótimo! Você identificou o golpe.</div>
+      <!-- lista de mensagens (atrás) -->
+      <div class="mock-main">
+        <h3>Últimas mensagens</h3>
+        <ul>
+          <li><span class="av av-sms">SMS</span><span class="who"><b>Central de segurança</b><small>há 2 min</small></span><span class="tag bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>Suspeita</span></li>
+          <li><span class="av av-wa">WA</span><span class="who"><b>“Mãe” (número novo)</b><small>há 1 hora</small></span><span class="tag bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>Suspeita</span></li>
+          <li><span class="av av-em">@</span><span class="who"><b>Loja onde você comprou</b><small>há 1 dia</small></span><span class="tag good"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Legítima</span></li>
+        </ul>
+      </div>
     </div>
     <div class="sim-text">
       <h2>Será que você <span class="hl">reconheceria um golpe</span> antes de cair?</h2>
       <p>Mensagens falsas parecem cada vez mais reais. Teste seu olhar em situações fictícias de SMS, WhatsApp, e-mail e anúncios, e veja na hora quais sinais de alerta você deixou passar.</p>
-      <ul class="sim-points"><li>8 situações do dia a dia</li><li>Feedback imediato após cada resposta</li><li>Leva menos de 3 minutos</li></ul>
-      <a class="btn" href="paginas/simulacao.html">Fazer a simulação</a>
+      <ul class="sim-points"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>8 situações do dia a dia</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Feedback imediato após cada resposta</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Leva menos de 3 minutos</li></ul>
+      <div class="sim-cta-btn"><a class="btn" href="paginas/simulacao.html">Fazer a simulação</a></div>
     </div>
   </div>
 </section>
