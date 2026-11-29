@@ -83,63 +83,63 @@ function iniciarFormulario() {
 }
 
 /* ---------- Simulação: dados ---------- */
-// array (lista) com as 8 situações: texto, se é golpe ou não, explicação e sinais
+// array (lista) com as 8 situações: texto, se é golpe ou não e a explicação em texto corrido
 const SITUACOES = [
   {
     origem: "SMS · número desconhecido",
     texto: "“Seu CPF será bloqueado hoje. Regularize agora em: gov-regulariza.xyz/cpf e evite multa.”",
     golpe: true,
     explicacao: "Este é um golpe de phishing.",
-    sinais: ["Urgência e ameaça (“hoje”, “bloqueado”).", "Endereço que imita órgãos oficiais, mas não é um site do governo.", "Órgãos públicos não regularizam CPF por link enviado em SMS."],
+    detalhe: "Phishing é quando o golpista se passa por uma instituição conhecida para fazer você clicar em um link falso e entregar seus dados. Aqui, a mensagem usa urgência e ameaça (“hoje”, “bloqueado”) para você agir sem pensar, e o endereço apenas imita um órgão oficial, sem ser um site do governo. Além disso, órgãos públicos não regularizam CPF por link enviado em SMS.",
   },
   {
     origem: "Aplicativo do banco · notificação",
     texto: "Você abriu o app oficial do seu banco, instalado pela loja de aplicativos, e recebeu o aviso: “Nova versão disponível. Atualize para continuar usando.”",
     golpe: false,
     explicacao: "Tende a ser legítimo.",
-    sinais: ["O aviso apareceu dentro do aplicativo oficial, sem link externo.", "Não pede senha, código nem dados pelo aviso.", "Mesmo assim, atualize sempre pela loja oficial de aplicativos."],
+    detalhe: "O aviso apareceu dentro do aplicativo oficial do banco, que você mesmo instalou pela loja, sem nenhum link externo, e não pede senha, código nem dados pessoais. Mesmo assim, o mais seguro é sempre atualizar o aplicativo pela loja oficial.",
   },
   {
     origem: "WhatsApp · número novo com a foto da sua mãe",
     texto: "“Oi, filho! Troquei de número, salva esse. Preciso pagar um boleto urgente e meu banco travou. Consegue fazer um Pix pra mim? Te devolvo amanhã.”",
     golpe: true,
     explicacao: "Este é o golpe do “parente com número novo”.",
-    sinais: ["Número desconhecido usando foto de alguém próximo.", "Pedido de dinheiro com urgência.", "Antes de pagar, ligue para o número antigo ou faça uma chamada de voz para confirmar."],
+    detalhe: "O golpista usa um número desconhecido com a foto de alguém próximo e pede dinheiro com urgência, contando que você vai ajudar sem desconfiar. Antes de fazer qualquer pagamento, ligue para o número antigo da pessoa ou faça uma chamada de voz para confirmar que é ela mesma.",
   },
   {
     origem: "E-mail · remetente: atendimento@lojaexemplo.com.br",
     texto: "Você comprou um fone na Loja Exemplo ontem, pelo site digitado por você. Chegou o e-mail: “Seu pedido nº 48213 foi enviado. Acompanhe pela sua conta no site.”",
     golpe: false,
     explicacao: "Tende a ser legítimo.",
-    sinais: ["Você realmente fez a compra.", "A mensagem não pede dados nem pagamento extra.", "Em caso de dúvida, acesse o site digitando o endereço, sem clicar no e-mail."],
+    detalhe: "Você realmente fez essa compra, e o e-mail só informa o envio do pedido, sem pedir dados nem pagamento extra. Se ficar em dúvida, acesse a sua conta digitando o endereço da loja no navegador, sem clicar nos links do e-mail.",
   },
   {
     origem: "Anúncio em rede social",
     texto: "“Smartphone de última geração por R$ 199! Só hoje, estoque de 3 unidades. Pague por Pix e garanta o seu.”",
     golpe: true,
     explicacao: "Provável loja falsa.",
-    sinais: ["Preço muito abaixo do mercado.", "Pressão de tempo e estoque “quase esgotado”.", "Pagamento só por Pix, sem proteção de plataforma ou cartão.", "Pesquise o CNPJ e a reputação da loja antes de comprar."],
+    detalhe: "O preço está muito abaixo do mercado, o anúncio pressiona com prazo e estoque “quase esgotado” e o pagamento é só por Pix, sem a proteção de uma plataforma ou do cartão de crédito. Antes de comprar, pesquise o CNPJ e a reputação da loja.",
   },
   {
     origem: "Mensagem · “recrutadora” de uma empresa",
     texto: "“Parabéns! Você foi aprovado(a) para a vaga, sem entrevista. Para liberar o contrato, pague a taxa de R$ 120 de uniforme e exames.”",
     golpe: true,
     explicacao: "Este é um golpe de falsa vaga de emprego.",
-    sinais: ["Aprovação sem processo seletivo.", "Cobrança para começar a trabalhar.", "Empresas sérias não cobram taxas de candidatos."],
+    detalhe: "A aprovação aconteceu sem nenhum processo seletivo, e a empresa cobra para você começar a trabalhar. Empresas sérias não cobram taxas de candidatos, nem para uniforme, exames ou contrato.",
   },
   {
     origem: "Ligação · “central de segurança do banco”",
     texto: "“Identificamos uma compra suspeita no seu cartão. Para cancelar, informe o código que vai chegar por SMS e instale o aplicativo de segurança que vou indicar.”",
     golpe: true,
     explicacao: "Este é o golpe da falsa central de atendimento.",
-    sinais: ["Bancos não pedem código de SMS nem senha por telefone.", "Pedido para instalar aplicativo de acesso remoto.", "Desligue e ligue você mesmo para o número oficial do banco, no verso do cartão."],
+    detalhe: "Bancos não pedem código de SMS nem senha por telefone, e o pedido para instalar um aplicativo serve para o golpista acessar o seu celular a distância. Nesses casos, desligue e ligue você mesmo para o número oficial do banco, que fica no verso do cartão.",
   },
   {
     origem: "Mensagem do seu banco, no app que você já usa",
     texto: "Você pediu a redefinição da sua senha e recebeu um código de verificação por SMS. Ele só funciona dentro do aplicativo, onde você mesmo o digita.",
     golpe: false,
     explicacao: "Tende a ser legítimo.",
-    sinais: ["Você iniciou o pedido.", "O código é usado apenas por você, dentro do app oficial.", "Nunca informe esse código a terceiros, mesmo que digam ser do banco."],
+    detalhe: "Foi você quem pediu a redefinição da senha, e o código é usado só por você, dentro do aplicativo oficial. Mesmo assim, nunca informe esse código a outras pessoas, mesmo que digam ser do banco.",
   },
 ];
 
@@ -235,7 +235,7 @@ function iniciarSimulacao() {
       feedback.className = "qz-fb " + (acertou(indice) ? "ok" : "no");
       feedback.innerHTML =
         "<strong>" + (acertou(indice) ? "Você acertou! " : "Não foi dessa vez. ") + s.explicacao + "</strong>" +
-        "<ul>" + s.sinais.map((x) => "<li>" + x + "</li>").join("") + "</ul>";
+        "<p>" + s.detalhe + "</p>";
     }
     anterior.disabled = indice === 0;
     const ultima = indice === total - 1;
